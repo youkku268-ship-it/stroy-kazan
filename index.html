@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Строители Казань — Строительство и Ремонт</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --bg: #111111;
+            --surface: #1C1C1C;
+            --text: #F5F5F5;
+            --text-muted: #A0A0A0;
+            --accent: #FFC107; /* Строительный желтый */
+            --accent-hover: #E0A800;
+            --danger: #E53935;
+            --border: #333333;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        h1, h2, h3, .logo, .btn { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        /* ШАПКА */
+        header {
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000000;
+            border-bottom: 3px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 24px; font-weight: 700; color: var(--accent); letter-spacing: 1px; display: flex; align-items: center; gap: 10px;}
+        .logo span { color: #fff; }
+        .header-phone { font-family: 'Oswald', sans-serif; font-size: 20px; color: #fff; text-decoration: none; font-weight: 500;}
+        .btn {
+            background: var(--accent);
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--accent-hover); }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero {
+            position: relative;
+            padding: 120px 5% 100px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(17,17,17,1)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2000&auto=format&fit=crop') center/cover;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-content { max-width: 800px; }
+        .hero h1 { font-size: 72px; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 20px; color: #ccc; margin-bottom: 40px; font-weight: 300; max-width: 600px; }
+        
+        .hero-features { display: flex; gap: 30px; margin-top: 40px; flex-wrap: wrap; }
+        .feature { display: flex; align-items: center; gap: 10px; font-family: 'Oswald', sans-serif; font-size: 18px; }
+        .feature::before { content: '✓'; color: var(--accent); font-size: 24px; font-weight: bold; }
+
+        /* УСЛУГИ */
+        .services { padding: 80px 5%; background: #151515; }
+        .section-title { font-size: 42px; margin-bottom: 50px; text-align: center; border-bottom: 2px solid var(--border); padding-bottom: 20px;}
+        .section-title span { color: var(--accent); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 30px;
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); background: #222; }
+        .card h3 { font-size: 24px; margin-bottom: 15px; color: #fff; }
+        .card p { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+        .price { font-family: 'Oswald', sans-serif; font-size: 28px; color: var(--accent); font-weight: 700; }
+
+        /* ФОРМА ЗАЯВКИ */
+        .booking { padding: 100px 5%; background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2000&auto=format&fit=crop') center/cover; position: relative; }
+        .booking::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.85); }
+        .booking-container { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; background: #111; border: 2px solid var(--accent); padding: 50px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .booking h2 { font-size: 36px; text-align: center; margin-bottom: 10px; }
+        .booking p { text-align: center; color: var(--text-muted); margin-bottom: 30px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 15px; background: #222; border: 1px solid #444; color: #fff;
+            font-family: 'Roboto', sans-serif; font-size: 16px; outline: none; transition: 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+        .booking button { width: 100%; padding: 18px; font-size: 20px; }
+
+        /* ПОДВАЛ */
+        footer { text-align: center; padding: 40px 5%; background: #000; border-top: 3px solid var(--accent); color: var(--text-muted); font-size: 14px; }
+        .footer-brand { font-family: 'Oswald', sans-serif; font-size: 24px; color: #fff; margin-bottom: 10px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px; }
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            .booking-container { padding: 30px 20px; }
+            .hero-features { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Строители <span>Казань</span></div>
+        <a href="tel:+70000000000" class="header-phone">+7 (999) 000-00-00</a>
+        <a href="#booking" class="btn">Вызвать замерщика</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Строим <span>на совесть.</span><br>Без соплей.</h1>
+            <p>Бригада профессионалов в Казани. Строительство домов, капитальный ремонт и отделка коммерческих объектов. Работаем по договору, сдаем в срок.</p>
+            <div class="hero-features">
+                <div class="feature">Работаем с 2010 года</div>
+                <div class="feature">Гарантия по договору</div>
+                <div class="feature">Своя техника и бригада</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2 class="section-title">Наши <span>услуги</span></h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Ремонт под ключ</h3>
+                <p>Черновые и чистовые работы в квартирах, домах и офисах. Полный цикл с закупкой материалов.</p>
+                <div class="price">от 15 000 ₽/м²</div>
+            </div>
+            <div class="card">
+                <h3>Строительство домов</h3>
+                <p>Возведение каркасных, газобетонных и кирпичных домов. Фундамент, кровля, фасад.</p>
+                <div class="price">от 3 500 000 ₽</div>
+            </div>
+            <div class="card">
+                <h3>Отделка коммерции</h3>
+                <p>Ремонт магазинов, кафе, складов и производственных помещений. Сжатые сроки.</p>
+                <div class="price">от 8 000 ₽/м²</div>
+            </div>
+            <div class="card">
+                <h3>Декоративные работы</h3>
+                <p>Штукатурка, лепнина, покраска, сложные интерьерные решения любой сложности.</p>
+                <div class="price">По запросу</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking" id="booking">
+        <div class="booking-container">
+            <h2>Заявка на объект</h2>
+            <p>Оставьте номер, и мы перезвоним в течение 5 минут. Без спама и навязчивых звонков.</p>
+            
+            <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
+                <input type="hidden" name="_subject" value="Новая заявка на Строители Казань!">
+                <input type="hidden" name="_captcha" value="false">
+                
+                <div class="form-group">
+                    <input type="text" name="Имя" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="Телефон" placeholder="Ваш телефон" required>
+                </div>
+                <div class="form-group">
+                    <select name="Услуга" required>
+                        <option value="" disabled selected>Что нужно сделать?</option>
+                        <option value="Ремонт">Ремонт квартиры/дома</option>
+                        <option value="Стройка">Строительство</option>
+                        <option value="Коммерция">Ремонт офиса/магазина</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">Строители Казань</div>
+        <p>Строительство · Ремонт · Отделка</p>
+        <p>Работаем по всему Татарстану</p>
+    </footer>
+
+</body>
+</html>
